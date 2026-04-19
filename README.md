@@ -65,6 +65,9 @@ http://localhost:8080
 ---
 
 ## 📸 Screenshots
+### 🏠 Home Page
+![Home] <img width="1482" height="783" alt="Image" src="https://github.com/user-attachments/assets/ad394c2e-3dd4-48e2-a949-bf0083c2b3bf" />
+
 
 
 ---
