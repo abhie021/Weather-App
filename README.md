@@ -28,7 +28,7 @@ A web-based Weather Forecast Application built using Spring Boot that fetches re
 ---
 
 ## 📁 Project Structure
----
+
 src/
 ├── main/
 │ ├── java/com/weather/weatherapp/
@@ -38,7 +38,7 @@ src/
 │ ├── templates/
 │ └── static/
 └── test/
----
+
 ---
 
 ## ⚙️ Setup Instructions
