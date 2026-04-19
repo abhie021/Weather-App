@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App Pro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-main: #ffffff;
+            --accent: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px; /* Wider for desktop readability */
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h2 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* --- Search Section --- */
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.7); }
+        input:focus { background: rgba(255,255,255,0.2); }
+
+        button {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 0 20px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- Current Weather --- */
+        .current-weather {
+            margin-bottom: 30px;
+        }
+
+        .city-name {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .temp-main {
+            font-size: 4rem;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .detail-item i {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* --- Forecast Section --- */
+        .forecast-container {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .forecast-container h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .forecast-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .forecast-scroll::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+        .forecast-card {
+            min-width: 90px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 10px;
+            border-radius: 18px;
+            text-align: center;
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        .forecast-card:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .forecast-date { font-size: 0.75rem; opacity: 0.8; margin-bottom: 8px; }
+        .forecast-temp { font-weight: 600; font-size: 1.1rem; margin: 5px 0; }
+        .forecast-desc { font-size: 0.7rem; text-transform: capitalize; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Desktop specific tweaks */
+        @media (min-width: 768px) {
+            .container { padding: 40px; }
+            .forecast-scroll { justify-content: space-between; overflow-x: visible; }
+            .forecast-card { min-width: 80px; flex: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2><i class="fa-solid fa-cloud-sun"></i> Weather App</h2>
+
+    <form th:action="@{/getWeather}" method="post" class="search-box">
+        <input type="text" name="city" placeholder="Search city..." required autocomplete="off" />
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${weatherData}" class="current-weather">
+        <h1 class="city-name" th:text="${weatherData.city}">London</h1>
+        <div class="temp-main"><span th:text="${weatherData.temp}">22</span>°C</div>
+        <p style="text-transform: capitalize; opacity: 0.9;" th:text="${weatherData.description}">Clear Sky</p>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <i class="fa-solid fa-droplet"></i>
+                <span>Humidity</span>
+                <div style="font-weight: 600;"><span th:text="${weatherData.humidity}"></span>%</div>
+            </div>
+            <div class="detail-item">
+                <i class="fa-solid fa-wind"></i>
+                <span>Condition</span>
+                <div style="font-weight: 600; text-transform: capitalize;" th:text="${weatherData.description}">Cloudy</div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${forecastData}" class="forecast-container">
+        <h3>5-Day Forecast</h3>
+        <div class="forecast-scroll">
+            <div class="forecast-card" th:each="day : ${forecastData}">
+                <div class="forecast-date" th:text="${day.date}">Mon</div>
+                <i class="fa-solid fa-cloud-sun-rain" style="margin: 5px 0;"></i>
+                <div class="forecast-temp"><span th:text="${day.temp}"></span>°</div>
+                <div class="forecast-desc" th:text="${day.description}">Rain</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
