@@ -65,10 +65,13 @@ http://localhost:8080
 ---
 
 ## 📸 Screenshots
+
 ### 🏠 Home Page
 ![Home] <img width="1482" height="783" alt="Image" src="https://github.com/user-attachments/assets/ad394c2e-3dd4-48e2-a949-bf0083c2b3bf" />
 
-
+### 🌤 Weather Result
+<img width="1919" height="1199" alt="Image" src="https://github.com/user-attachments/assets/3a810a5a-9949-4ca7-aba3-6808cd56591e" />
+<img width="1919" height="1199" alt="Image" src="https://github.com/user-attachments/assets/d1823cd2-7008-4a0c-bc45-e1b98cec7094" />
 
 ---
 
